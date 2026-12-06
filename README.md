@@ -52,6 +52,16 @@ macOS 15 or later on Apple silicon. A second Mac is optional.
 
 The app runs without a key. For a free 30-day trial key, email sales@zyvor.dev. No data is lost when it ends; a commercial license is required to keep using it. Licences and plans: https://zyvor.dev/buy#gryvia. Prices: Personal INR 4,299 one-time (about US$43 excl. tax outside India); Solo (up to 5 Macs) INR 4,999 per year (about US$50); Team (up to 25 Macs) INR 19,999 per year (about US$202). Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact sales@zyvor.dev. The licence text is in [LICENSE](LICENSE); see also [docs/COMMERCIAL-LICENSE.md](docs/COMMERCIAL-LICENSE.md).
 
+## Uninstall
+
+Quit Gryvia and delete `Gryvia.app` from Applications. Deleting the app does not remove what it created elsewhere. To erase everything, also delete:
+
+- `~/Library/Application Support/Gryvia/` (this Mac's signing identity for provenance, `node-ed25519.key`, and job working folders)
+- `~/Library/Logs/Gryvia/` (logs of the background services, if you installed them)
+- the Keychain item with service `dev.zyvor.gryvia.admin` (the access token the app saved)
+
+If you installed the optional background services with `scripts/install-agent.py` or `scripts/install-server.py`, remove them first with the same script and `--uninstall` (the scripts are inside the app, in `Gryvia.app/Contents/Resources/gryvia/scripts/`; `install-agent.py` still requires its `--binary` and `--config` arguments). That unloads and deletes `~/Library/LaunchAgents/dev.zyvor.gryvia.agent.plist` and `dev.zyvor.gryvia.server.plist`. The Homebrew cask, if you used it, removes these paths with `brew uninstall --cask --zap gryvia`.
+
 ## Honest limits
 
 One GPU per Mac; GPU utilisation is device-wide, not per job; reservations are admission bookkeeping, not isolation; energy is an estimate; training is single-Mac LoRA; there is no sandbox around runtimes, so enrol only Macs you would let an admin run code on. Replicas across two physical Macs are not yet measured. See [SECURITY.md](SECURITY.md).
