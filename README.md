@@ -30,15 +30,77 @@ You need macOS 15 or later on Apple silicon. A second Mac is optional.
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Memory-aware admission** | Jobs are placed against each Mac's unified-memory budget, with priorities, tenant quotas and fairness weights. |
-| **Live fleet view** | GPU cores lit by measured utilisation, thermal state, drain and resume, alerts. |
-| **Owner-aware Macs** | Run only when idle, yield when the owner returns, respect battery, Low Power Mode and calls. |
-| **One endpoint** | An OpenAI-style gateway with streaming, replicas on several Macs and one failover before the first byte. |
-| **Signed provenance** | Node-signed attestations and verified chains for model artifacts. |
-| **Model workbench** | Onboard from Hugging Face with a size cap and SHA-256, benchmark, evaluate, fine-tune with MLX LoRA, sweep a grid. |
-| **MCP and Shortcuts** | MCP server and Shortcuts actions (read-only by default). |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Memory-aware admission**
+
+Jobs are placed against each Mac's unified-memory budget, with priorities, tenant quotas and fairness weights.
+
+</td>
+<td width="33%" valign="top">
+
+**Live fleet view**
+
+GPU cores lit by measured utilisation, thermal state, drain and resume, alerts.
+
+</td>
+<td width="33%" valign="top">
+
+**Owner-aware Macs**
+
+Run only when idle, yield when the owner returns, respect battery, Low Power Mode and calls.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**One endpoint**
+
+An OpenAI-style gateway with streaming, replicas on several Macs and one failover before the first byte.
+
+</td>
+<td width="33%" valign="top">
+
+**Signed provenance**
+
+Node-signed attestations and verified chains for model artifacts.
+
+</td>
+<td width="33%" valign="top">
+
+**Model workbench**
+
+Onboard from Hugging Face with a size cap and SHA-256, benchmark, evaluate, fine-tune with MLX LoRA, sweep a grid.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**MCP and Shortcuts**
+
+MCP server and Shortcuts actions (read-only by default).
+
+</td>
+<td width="33%"></td>
+<td width="33%"></td>
+</tr>
+</table>
+
+## How it works
+
+```mermaid
+flowchart LR
+  U["Mac app, CLI,<br/>MCP, Shortcuts"] --> C["Control plane<br/>admission, quotas, fairness"]
+  G["OpenAI-style gateway"] --> R["Model replicas<br/>one per Mac"]
+  C <--> A["Agent on each Mac<br/>signs job attestations"]
+  A --> R
+```
+
+More: [User guide](docs/USER-GUIDE.md).
 
 ## Honest limits
 
