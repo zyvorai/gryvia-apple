@@ -1,52 +1,51 @@
 <div align="center">
 
-<img src="social/og.png" alt="Gryvia Apple: Your Macs, scheduled. The app window shows demo data.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/social/gryvia-apple-banner-dark.png">
+  <img src="docs/social/gryvia-apple-banner-light.png" width="840" alt="Gryvia Apple: your Macs, scheduled. A control plane for Apple silicon fleets.">
+</picture>
 
-# Gryvia Apple
+[![Release](https://img.shields.io/github/v/release/zyvorai/gryvia-apple?label=release&color=0071e3)](https://github.com/zyvorai/gryvia-apple/releases)
+[![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
-### Your Macs, scheduled.
-
-**A control plane for Apple silicon fleets.** Memory-aware admission, quotas, live GPU cores and signed provenance, in a notarized Mac app.
-
-[Website](https://zyvorai.github.io/gryvia-apple/) · [Getting started](docs/GETTING-STARTED.md) · [User guide](docs/USER-GUIDE.md) · [FAQ](docs/FAQ.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Quickstart](#quickstart) &nbsp;·&nbsp; [Website](https://zyvorai.github.io/gryvia-apple/) &nbsp;·&nbsp; [Documentation](#documentation) &nbsp;·&nbsp; [Licence](docs/COMMERCIAL-LICENSE.md)
 
 </div>
 
-## Download the 30-day trial
+**A control plane for Apple silicon fleets.** Memory-aware admission, quotas, live GPU cores and signed provenance, in a notarized Mac app.
 
-**[Download Gryvia-0.5.2.dmg](https://github.com/zyvorai/gryvia-apple/releases/download/v0.5.2/Gryvia-0.5.2.dmg)** ([release page](https://github.com/zyvorai/gryvia-apple/releases/tag/v0.5.2)). Developer ID signed and notarized.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/hero-live-dark-1200.webp">
+  <img src="site/assets/img/hero-live-light-1200.webp" alt="The Live pane: GPU cores, the scheduling queue and per-Mac core grids (demo data)." width="100%">
+</picture>
 
-- macOS 15 or later, Apple silicon.
-- The app runs without a key. For a free 30-day trial key, email sales@zyvor.dev. No data is lost when it ends; a commercial license is required to keep using it.
-- SHA-256: `a1e406d73bffd4492f4876f577b498ffc4bb0a1a26b46d71775ae06dd4d8251d`
-- Verify: `shasum -a 256 -c Gryvia-0.5.2.dmg.sha256` (the checksum file is attached to the release).
+*Demo data on a simulated fleet, not a real one.*
 
-## Screenshots
+<a id="download-the-30-day-trial"></a>
 
-<table>
-<tr>
-<td><img src="site/img/mac-live-light.jpg" alt="Live pane: 100 GPU cores across 2 online Macs, the scheduling queue and per-Mac core grids"></td>
-<td><img src="site/img/mac-fleet-light.jpg" alt="Fleet pane: two online Macs with owner policy and Drain"></td>
-<td><img src="site/img/mac-models-light.jpg" alt="Model hub pane: three ready models with Benchmark, Quantise, Deploy and Copy path"></td>
-</tr>
-<tr><td align="center">Live</td><td align="center">Fleet</td><td align="center">Model hub</td></tr>
-</table>
+## Quickstart
 
-Demo data on a simulated fleet, not a real one.
+1. Download the `.dmg` from the [latest release](https://github.com/zyvorai/gryvia-apple/releases/latest). Developer ID signed and notarized.
+2. Verify it with the attached checksum file: `shasum -a 256 -c Gryvia-*.dmg.sha256`.
+3. Drag Gryvia to Applications and follow [Getting started](docs/GETTING-STARTED.md).
 
-## Features
+You need macOS 15 or later on Apple silicon. A second Mac is optional.
 
-- **Memory-aware admission:** jobs are placed against each Mac's unified-memory budget, with priorities, tenant quotas and fairness weights.
-- **Live fleet view:** GPU cores lit by measured utilisation, thermal state, drain and resume, alerts.
-- **Owner-aware Macs:** run only when idle, yield when the owner returns, respect battery, Low Power Mode and calls.
-- **One endpoint:** an OpenAI-style gateway with streaming, replicas on several Macs and one failover before the first byte.
-- **Signed provenance:** node-signed attestations and verified chains for model artifacts.
-- **Model workbench:** onboard from Hugging Face with a size cap and SHA-256, benchmark, evaluate, fine-tune with MLX LoRA, sweep a grid.
-- **MCP server and Shortcuts actions** (read-only by default).
+## What you get
 
-## Requirements
+| Feature | What it does |
+|---|---|
+| **Memory-aware admission** | Jobs are placed against each Mac's unified-memory budget, with priorities, tenant quotas and fairness weights. |
+| **Live fleet view** | GPU cores lit by measured utilisation, thermal state, drain and resume, alerts. |
+| **Owner-aware Macs** | Run only when idle, yield when the owner returns, respect battery, Low Power Mode and calls. |
+| **One endpoint** | An OpenAI-style gateway with streaming, replicas on several Macs and one failover before the first byte. |
+| **Signed provenance** | Node-signed attestations and verified chains for model artifacts. |
+| **Model workbench** | Onboard from Hugging Face with a size cap and SHA-256, benchmark, evaluate, fine-tune with MLX LoRA, sweep a grid. |
+| **MCP and Shortcuts** | MCP server and Shortcuts actions (read-only by default). |
 
-macOS 15 or later on Apple silicon. A second Mac is optional.
+## Honest limits
+
+One GPU per Mac; GPU utilisation is device-wide, not per job; reservations are admission bookkeeping, not isolation; energy is an estimate; training is single-Mac LoRA; there is no sandbox around runtimes, so enrol only Macs you would let an admin run code on. Replicas across two physical Macs are not yet measured. See [SECURITY.md](SECURITY.md).
 
 ## Trial and licence
 
@@ -62,13 +61,12 @@ Quit Gryvia and delete `Gryvia.app` from Applications. Deleting the app does not
 
 If you installed the optional background services with `scripts/install-agent.py` or `scripts/install-server.py`, remove them first with the same script and `--uninstall` (the scripts are inside the app, in `Gryvia.app/Contents/Resources/gryvia/scripts/`; `install-agent.py` still requires its `--binary` and `--config` arguments). That unloads and deletes `~/Library/LaunchAgents/dev.zyvor.gryvia.agent.plist` and `dev.zyvor.gryvia.server.plist`. The Homebrew cask, if you used it, removes these paths with `brew uninstall --cask --zap gryvia`.
 
-## Honest limits
+## Documentation
 
-One GPU per Mac; GPU utilisation is device-wide, not per job; reservations are admission bookkeeping, not isolation; energy is an estimate; training is single-Mac LoRA; there is no sandbox around runtimes, so enrol only Macs you would let an admin run code on. Replicas across two physical Macs are not yet measured. See [SECURITY.md](SECURITY.md).
-
-## Docs
-
-[Getting started](docs/GETTING-STARTED.md) · [User guide](docs/USER-GUIDE.md) · [FAQ](docs/FAQ.md) · [Commercial licence](docs/COMMERCIAL-LICENSE.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+| Topic | Pages |
+|---|---|
+| Start | [Getting started](docs/GETTING-STARTED.md) · [User guide](docs/USER-GUIDE.md) · [FAQ](docs/FAQ.md) |
+| Project | [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Commercial licence](docs/COMMERCIAL-LICENSE.md) |
 
 This repository holds the documentation, the website and the downloads. **The Gryvia Apple source code is private.**
 
