@@ -1,5 +1,7 @@
 # Gryvia Apple Business-Use License (draft for review by Zyvor AI Labs Private Limited and its counsel)
 
+> **Free, with no order** ([Free Use Addendum](https://github.com/zyvorai/gryvia-apple/blob/main/FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes for your own internal operations, production included. Where this page says a paid order or licence is needed, it means use beyond these grants.
+
 Gryvia Apple is source-available under the Business Source License 1.1 (`LICENSE`: its Additional Use Grant no longer allows free personal use for versions after v0.4.0). This page describes the paid
 grants: a **Personal** plan for one individual and **business and commercial** plans.
 
