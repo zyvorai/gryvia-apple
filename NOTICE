@@ -1,5 +1,7 @@
 Gryvia Apple
-Copyright © 2026 Zyvor AI Labs Private Limited. Licensed under the Business Source License 1.1 (see LICENSE).
+
+Licensed under the Zyvor Production Licence v2.0
+(SPDX: LicenseRef-Zyvor-Production-2.0). See LICENSE and FREE-USE-ADDENDUM.md.
 
 A standalone native Apple Silicon companion to Gryvia.
 No upstream Gryvia source files are copied into this package.
