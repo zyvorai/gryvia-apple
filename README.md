@@ -71,3 +71,9 @@ One GPU per Mac; GPU utilisation is device-wide, not per job; reservations are a
 [Getting started](docs/GETTING-STARTED.md) · [User guide](docs/USER-GUIDE.md) · [FAQ](docs/FAQ.md) · [Commercial licence](docs/COMMERCIAL-LICENSE.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 This repository holds the documentation, the website and the downloads. **The Gryvia Apple source code is private.**
+
+## License
+
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
+
+**Free, with no order** ([Gryvia Apple Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
