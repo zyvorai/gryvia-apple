@@ -44,10 +44,6 @@ You need macOS 15 or later on Apple silicon. A second Mac is optional.
 
 One GPU per Mac; GPU utilisation is device-wide, not per job; reservations are admission bookkeeping, not isolation; energy is an estimate; training is single-Mac LoRA; there is no sandbox around runtimes, so enrol only Macs you would let an admin run code on. Replicas across two physical Macs are not yet measured. See [SECURITY.md](SECURITY.md).
 
-## Trial and licence
-
-The app runs without a key. For a free 30-day trial key, email sales@zyvor.dev. No data is lost when it ends; after the trial, up to 3 devices are free for your own internal operations, production included, under the [Free Use Addendum](FREE-USE-ADDENDUM.md); any other continued use needs a commercial license beyond the free grants of the [Free Use Addendum](FREE-USE-ADDENDUM.md). Licences and plans: https://zyvor.dev/buy#gryvia. Prices: Personal INR 4,299 one-time (about US$43 excl. tax outside India); Solo (up to 5 Macs) INR 4,999 per year (about US$50); Team (up to 25 Macs) INR 19,999 per year (about US$202). Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo. Custom pricing: contact sales@zyvor.dev. The licence text is in [LICENSE](LICENSE); see also [docs/COMMERCIAL-LICENSE.md](docs/COMMERCIAL-LICENSE.md).
-
 ## Uninstall
 
 Quit Gryvia and delete `Gryvia.app` from Applications. Deleting the app does not remove what it created elsewhere. To erase everything, also delete:
@@ -67,8 +63,14 @@ If you installed the optional background services with `scripts/install-agent.py
 
 This repository holds the documentation, the website and the downloads. **The Gryvia Apple source code is private.**
 
-## License
+## Licence
 
-Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
+**Free** on up to 3 nodes for your own use, production included.\
+**Free to evaluate** for 60 days on any number of nodes (not for production).\
+**Anything else** needs a paid order: [pricing](https://zyvor.dev/pricing) · sales@zyvor.dev
 
-**Free, with no order** ([Gryvia Apple Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) with the
+[Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
+Earlier releases keep the licence they shipped with.
+
+The app runs without a key; for a 30-day trial key write to sales@zyvor.dev. No data is lost when it ends. Commercial licence terms: [docs/COMMERCIAL-LICENSE.md](docs/COMMERCIAL-LICENSE.md).
