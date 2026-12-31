@@ -22,4 +22,4 @@ whoever holds an admin token can run code on every enrolled Mac that has an enab
 
 - A Mac with a runtime enabled will execute what an authorised admin or tenant submits; there is **no sandbox** around runtimes. Do not enrol machines you would not let an admin run code on.
 - GPU utilisation and memory reservations are measurements and bookkeeping, not isolation.
-- The 0.5.2 DMG is Developer ID signed and notarized; always verify the published SHA-256 checksum.
+- The 0.5.4 DMG is Developer ID signed and notarized; always verify the published SHA-256 checksum.
