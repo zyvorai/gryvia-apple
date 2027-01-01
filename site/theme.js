@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: BUSL-1.1
-// Copyright © 2026 Zyvor AI Labs Private Limited
+// Copyright © 2027 Zyvor AI Labs Private Limited
 // Applies the saved theme before first paint (loaded in <head>), then wires the toggle.
 (function () {
   document.documentElement.classList.add('js');   // reveal-on-scroll only hides content when JavaScript runs
